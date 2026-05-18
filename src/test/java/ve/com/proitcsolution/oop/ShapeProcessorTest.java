@@ -7,9 +7,7 @@ class ShapeProcessorTest {
     @Test
     void testCalculateAreaWithPatternMatching() {
         ShapeProcessor processor = new ShapeProcessor();
-        // Assume you will create a record Circle(double radius) that implements Shape
-        // We use String here as a placeholder until the record is created.
-        // Once the record is created, change this test to use the record.
-        assertThat(processor.calculateArea("Placeholder")).isEqualTo(0.0);
+        Circle circle = new Circle(10.0);
+        assertThat(processor.calculateArea(circle)).isEqualTo(Math.PI * 100.0);
     }
 }

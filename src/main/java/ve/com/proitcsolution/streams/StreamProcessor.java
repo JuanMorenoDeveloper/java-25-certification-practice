@@ -4,6 +4,9 @@ import java.util.List;
 
 public class StreamProcessor {
     public List<String> filterAndTransform(List<String> input) {
-        return null;
+        return input.stream()
+                .filter(s -> s.length() > 5)
+                .map(String::toUpperCase)
+                .toList();
     }
 }

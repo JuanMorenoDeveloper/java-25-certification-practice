@@ -5,6 +5,6 @@ import java.time.Duration;
 
 public class DateTimeProcessor {
     public ZonedDateTime addDurationToZonedDateTime(ZonedDateTime start, Duration duration) {
-        return null;
+        return start.plus(duration);
     }
 }

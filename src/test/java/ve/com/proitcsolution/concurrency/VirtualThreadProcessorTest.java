@@ -12,10 +12,15 @@ class VirtualThreadProcessorTest {
         VirtualThreadProcessor processor = new VirtualThreadProcessor();
         try (ExecutorService executor = processor.createVirtualThreadExecutor()) {
             AtomicBoolean executed = new AtomicBoolean(false);
-            executor.submit(() -> executed.set(true));
+            AtomicBoolean isVirtual = new AtomicBoolean(false);
+            
+            executor.submit(() -> {
+                isVirtual.set(Thread.currentThread().isVirtual());
+                executed.set(true);
+            });
             
             await().untilTrue(executed);
-            assertThat(executor.getClass().getSimpleName()).contains("Virtual");
+            assertThat(isVirtual.get()).isTrue();
         }
     }
 }

@@ -4,6 +4,6 @@ import java.util.List;
 
 public class SequencedCollectionProcessor {
     public Object getFirstElement(List<String> list) {
-        return null;
+        return list.getFirst();
     }
 }
