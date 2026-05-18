@@ -1,12 +1,9 @@
 package ve.com.proitcsolution.io;
 
 import java.nio.file.Path;
-<<<<<<< HEAD
 import java.nio.file.Files;
 import java.io.IOException;
-=======
 import java.util.List;
->>>>>>> main
 
 public class NioFileProcessor {
     public String readContent(Path filePath) {

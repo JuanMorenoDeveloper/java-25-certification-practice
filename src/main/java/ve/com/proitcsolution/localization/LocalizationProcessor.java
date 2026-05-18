@@ -1,11 +1,8 @@
 package ve.com.proitcsolution.localization;
 
 import java.util.Locale;
-<<<<<<< HEAD
 import java.text.NumberFormat;
-=======
 import java.time.LocalDate;
->>>>>>> main
 
 public class LocalizationProcessor {
     public String formatCurrency(double amount, Locale locale) {
