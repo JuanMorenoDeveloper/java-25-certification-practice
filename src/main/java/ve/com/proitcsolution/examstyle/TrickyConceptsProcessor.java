@@ -6,7 +6,11 @@ import java.util.stream.Stream;
 public class TrickyConceptsProcessor {
 
     public int parseAndSum(String num1, String num2) {
-        return 0; // Implement logic catching NumberFormatException using unnamed variable '_'
+        try {
+            return Integer.parseInt(num1) + Integer.parseInt(num2);
+        } catch (NumberFormatException _) {
+            return -1;
+        }
     }
 
     public interface InterfaceA { 
@@ -18,23 +22,32 @@ public class TrickyConceptsProcessor {
     public static class ConflictResolver implements InterfaceA, InterfaceB {
         @Override
         public String greet() {
-            return null; // Resolve conflict by returning InterfaceB's greet
+            return InterfaceB.super.greet();
         }
     }
 
     public void addElementToUnmodifiable(List<String> list, String element) {
-        // Attempt to add element to the list
+        list.add(element);
     }
 
     public long countAndMax(Stream<Integer> stream) {
-        return 0; // Test stream reuse exception
+        try {
+            long count = stream.count();
+            stream.max(Integer::compareTo); // This will throw IllegalStateException
+            return count;
+        } catch (IllegalStateException e) {
+            return -1L;
+        }
     }
 
     public boolean isSameReference(String s1, String s2) {
-        return false; // Test String interning
+        return s1 == s2;
     }
 
     public int calculateWithEffectivelyFinal() {
-        return 0; // Test lambda shadowing
+        int multiplier = 2;
+        // multiplier is effectively final here, so it can be used in the lambda
+        java.util.function.IntUnaryOperator op = x -> x * multiplier;
+        return op.applyAsInt(5);
     }
 }
