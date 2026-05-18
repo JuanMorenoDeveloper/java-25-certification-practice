@@ -7,4 +7,12 @@ public class VirtualThreadProcessor {
     public ExecutorService createVirtualThreadExecutor() {
         return Executors.newVirtualThreadPerTaskExecutor();
     }
+
+    public String processWithStructuredConcurrency() throws Exception {
+        return null; // use StructuredTaskScope.ShutdownOnFailure
+    }
+
+    public String processWithScopedValue() {
+        return null; // use ScopedValue.where(...).call(...)
+    }
 }

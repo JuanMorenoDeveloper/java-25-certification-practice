@@ -23,4 +23,19 @@ class VirtualThreadProcessorTest {
             assertThat(isVirtual.get()).isTrue();
         }
     }
+
+    @Test
+    void testProcessWithStructuredConcurrency() throws Exception {
+        VirtualThreadProcessor processor = new VirtualThreadProcessor();
+        String result = processor.processWithStructuredConcurrency();
+        // Assume the implementation runs two tasks that return "Task1" and "Task2" and joins them.
+        assertThat(result).contains("Task1", "Task2");
+    }
+
+    @Test
+    void testProcessWithScopedValue() {
+        VirtualThreadProcessor processor = new VirtualThreadProcessor();
+        String result = processor.processWithScopedValue();
+        assertThat(result).isEqualTo("ScopedContextValue");
+    }
 }

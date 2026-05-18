@@ -9,4 +9,9 @@ public class ExceptionProcessor {
             // handled
         }
     }
+
+    public void processWithTryWithResourcesAndSuppressed() throws Exception {
+        // Use a dummy AutoCloseable that throws an exception on close
+        // and throw another exception inside the try block to see suppression
+    }
 }
