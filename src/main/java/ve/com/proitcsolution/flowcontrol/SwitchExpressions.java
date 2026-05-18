@@ -10,10 +10,23 @@ public class SwitchExpressions {
     }
 
     public String processInputWithGuards(Object input) {
-        return null; // use pattern matching with 'when'
+        return switch (input) {
+            case String s when s.length() > 5 -> "Long string";
+            case String s -> "Short string";
+            case Integer i -> "Integer: " + i;
+            default -> "Unknown";
+        };
     }
 
     public int complexSwitchWithYield(String operation, int a, int b) {
-        return 0; // use yield inside switch blocks
+        return switch (operation) {
+            case "ADD" -> {
+                yield a + b;
+            }
+            case "MULTIPLY" -> {
+                yield a * b;
+            }
+            default -> 0;
+        };
     }
 }

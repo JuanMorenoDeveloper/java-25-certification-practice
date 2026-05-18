@@ -10,11 +10,11 @@ public class SequencedCollectionProcessor {
     }
 
     public Map.Entry<String, String> getLastEntry(SequencedMap<String, String> map) {
-        return null; // use map.lastEntry()
+        return map.lastEntry();
     }
 
     public void computeAndMerge(Map<String, Integer> map) {
-        // computeIfAbsent key "A" with value 10
-        // merge key "B" with value 5 using Integer::sum
+        map.computeIfAbsent("A", k -> 10);
+        map.merge("B", 5, Integer::sum);
     }
 }

@@ -2,6 +2,8 @@ package ve.com.proitcsolution.datetime;
 
 import java.time.ZonedDateTime;
 import java.time.Duration;
+import java.time.DayOfWeek;
+import java.time.temporal.TemporalAdjusters;
 
 public class DateTimeProcessor {
     public ZonedDateTime addDurationToZonedDateTime(ZonedDateTime start, Duration duration) {
@@ -9,10 +11,10 @@ public class DateTimeProcessor {
     }
 
     public ZonedDateTime findNextTuesday(ZonedDateTime start) {
-        return null; // use TemporalAdjusters.next(DayOfWeek.TUESDAY)
+        return start.with(TemporalAdjusters.next(DayOfWeek.TUESDAY));
     }
 
     public ZonedDateTime addOneDayCrossingDST(ZonedDateTime start) {
-        return null; // use plusDays(1) or plus(Period.ofDays(1)) vs plusHours(24)
+        return start.plusDays(1);
     }
 }

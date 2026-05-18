@@ -9,10 +9,10 @@ public class TextManipulator {
     }
 
     public String formatWithStripIndent(String input) {
-        return null; // use stripIndent() and translateEscapes()
+        return input.translateEscapes().stripIndent();
     }
 
     public int safeMultiply(int a, int b) {
-        return 0; // use Math.multiplyExact()
+        return Math.multiplyExact(a, b);
     }
 }

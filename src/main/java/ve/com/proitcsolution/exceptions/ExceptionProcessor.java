@@ -11,7 +11,14 @@ public class ExceptionProcessor {
     }
 
     public void processWithTryWithResourcesAndSuppressed() throws Exception {
-        // Use a dummy AutoCloseable that throws an exception on close
-        // and throw another exception inside the try block to see suppression
+        class FailingResource implements AutoCloseable {
+            public void close() throws Exception {
+                throw new IllegalStateException("Close exception");
+            }
+        }
+        
+        try (FailingResource r = new FailingResource()) {
+            throw new RuntimeException("Main exception");
+        }
     }
 }
