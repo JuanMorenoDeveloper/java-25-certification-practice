@@ -20,17 +20,18 @@ class VirtualThreadProcessorTest {
     }
 
     @Test
-    void testProcessWithStructuredConcurrency() throws Exception {
+    void testProcessWithFutureEnhancements() throws Exception {
         VirtualThreadProcessor processor = new VirtualThreadProcessor();
-        String result = processor.processWithStructuredConcurrency();
-        // Assume the implementation runs two tasks that return "Task1" and "Task2" and joins them.
-        assertThat(result).contains("Task1", "Task2");
+        try (ExecutorService executor = processor.createVirtualThreadExecutor()) {
+            String result = processor.processWithFutureEnhancements(executor);
+            assertThat(result).isEqualTo("FutureResult");
+        }
     }
 
     @Test
-    void testProcessWithScopedValue() {
+    void testProcessWithCompletableFuture() throws Exception {
         VirtualThreadProcessor processor = new VirtualThreadProcessor();
-        String result = processor.processWithScopedValue();
-        assertThat(result).isEqualTo("ScopedContextValue");
+        java.util.concurrent.CompletableFuture<String> future = processor.processWithCompletableFuture();
+        assertThat(future.get()).isEqualTo("Task1 Task2");
     }
 }
